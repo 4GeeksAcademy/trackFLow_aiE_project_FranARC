@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Prepara una consulta de envío, solicita soporte como marca o contacta con TrackFlow."
+    />
+    <meta name="theme-color" content="#087e8b" />
+    <title>Solicitar ayuda — TrackFlow</title>
+    <link rel="stylesheet" href="./dist/styles.css" />
+    <script defer src="./site.js"></script>
+    <script defer src="./validation.js"></script>
+  </head>
+  <body class="min-h-screen bg-sand text-ink antialiased">
+    <a
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-3"
+      href="#contenido"
+      data-i18n="skip"
+      >Saltar al contenido</a
+    >
+    <header class="border-b border-slate-200 bg-white">
+      <div
+        class="mx-auto flex max-w-5xl items-center justify-between gap-4 px-5 py-4"
+      >
+        <a href="./index.html" aria-label="TrackFlow — inicio"
+          ><img
+            src="./assets/logoPral.png"
+            alt="TrackFlow"
+            class="h-10 w-auto max-w-40 object-contain"
+        /></a>
+        <div class="flex items-center gap-4">
+          <a
+            href="./index.html"
+            class="text-sm font-semibold text-brand underline underline-offset-4"
+            data-i18n="backHome"
+            >Volver al inicio</a
+          >
+          <div
+            class="flex rounded-full border border-slate-200 bg-white p-1 text-xs font-semibold"
+            aria-label="Idioma"
+          >
+            <button
+              type="button"
+              class="rounded-full bg-ink px-2.5 py-1 text-white"
+              data-language="es"
+              aria-pressed="true"
+            >
+              ES</button
+            ><button
+              type="button"
+              class="rounded-full px-2.5 py-1 text-ink"
+              data-language="en"
+              aria-pressed="false"
+            >
+              EN
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main id="contenido" class="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
+      <div class="mb-7">
+        <p
+          class="text-sm font-bold uppercase tracking-wide text-brand"
+          data-i18n="formEyebrow"
+        >
+          Atención TrackFlow
+        </p>
+        <h1
+          class="mt-2 text-3xl font-bold tracking-tight sm:text-4xl"
+          data-i18n="formTitle"
+        >
+          Cuéntanos cómo podemos orientarte
+        </h1>
+        <p class="mt-3 leading-7 text-slate-600" data-i18n="formIntro">
+          Elige la opción que mejor describe tu consulta. Este formulario es una
+          demostración.
+        </p>
+      </div>
+      <aside
+        class="mb-6 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm leading-6 text-amber-950"
+        role="note"
+        data-i18n="privacyNotice"
+      >
+        Demostración: tus datos no se envían ni se guardan. No se consultará el
+        estado real de ningún envío.
+      </aside>
+      <div class="mb-6" aria-label="Progreso del formulario">
+        <div class="mb-2 flex items-center justify-between text-sm">
+          <span id="progress-label" class="font-semibold" data-i18n="progress"
+            >Paso 1 de 4</span
+          ><span id="progress-percent" class="text-slate-600">25%</span>
+        </div>
+        <div class="h-2 overflow-hidden rounded-full bg-slate-200">
+          <div
+            id="progress-bar"
+            class="h-full rounded-full bg-brand transition-[width]"
+            style="width: 25%"
+          ></div>
+        </div>
+      </div>
+      <div
+        id="form-status"
+        class="sr-only"
+        role="status"
+        aria-live="polite"
+      ></div>
+      <div
+        id="error-summary"
+        class="mb-5 rounded-xl border border-red-300 bg-red-50 p-4 text-red-950"
+        role="alert"
+        tabindex="-1"
+        hidden
+      >
+        <p class="font-bold" data-i18n="errorSummaryTitle">
+          Revisa estos campos:
+        </p>
+        <ul id="error-list" class="mt-2 list-inside list-disc"></ul>
+      </div>
+      <form
+        id="request-form"
+        novalidate
+        class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8"
+      >
+        <section data-step="1" aria-labelledby="step1-heading">
+          <h2
+            id="step1-heading"
+            class="text-xl font-bold"
+            data-i18n="stepChoose"
+          >
+            1. Tipo de consulta
+          </h2>
+          <fieldset class="mt-5">
+            <legend class="mb-3 font-semibold" data-i18n="audienceLegend">
+              ¿Cómo contactas con TrackFlow?
+            </legend>
+            <div class="grid gap-3 sm:grid-cols-3">
+              <label
+                class="flex cursor-pointer gap-3 rounded-xl border border-slate-200 p-4 has-[:checked]:border-brand has-[:checked]:bg-cyan-50"
+                ><input
+                  type="radio"
+                  name="route"
+                  value="b2c"
+                  required
+                  class="mt-1 accent-brand"
+                /><span
+                  ><span class="block font-semibold" data-i18n="routeB2c"
+                    >Soy destinatario</span
+                  ><span
+                    class="mt-1 block text-sm text-slate-600"
+                    data-i18n="routeB2cDesc"
+                    >Tengo una consulta sobre un envío</span
+                  ></span
+                ></label
+              >
+              <label
+                class="flex cursor-pointer gap-3 rounded-xl border border-slate-200 p-4 has-[:checked]:border-brand has-[:checked]:bg-cyan-50"
+                ><input
+                  type="radio"
+                  name="route"
+                  value="b2b-support"
+                  required
+                  class="mt-1 accent-brand"
+                /><span
+                  ><span class="block font-semibold" data-i18n="routeSupport"
+                    >Soy cliente de TrackFlow</span
+                  ><span
+                    class="mt-1 block text-sm text-slate-600"
+                    data-i18n="routeSupportDesc"
+                    >Necesito soporte operativo</span
+                  ></span
+                ></label
+              >
+              <label
+                class="flex cursor-pointer gap-3 rounded-xl border border-slate-200 p-4 has-[:checked]:border-brand has-[:checked]:bg-cyan-50"
+                ><input
+                  type="radio"
+                  name="route"
+                  value="b2b-sales"
+                  required
+                  class="mt-1 accent-brand"
+                /><span
+                  ><span class="block font-semibold" data-i18n="routeSales"
+                    >Represento una marca</span
+                  ><span
+                    class="mt-1 block text-sm text-slate-600"
+                    data-i18n="routeSalesDesc"
+                    >Quiero explorar servicios</span
+                  ></span
+                ></label
+              >
+            </div>
+          </fieldset>
+        </section>
+        <section data-step="2" aria-labelledby="step2-heading" hidden>
+          <h2
+            id="step2-heading"
+            class="text-xl font-bold"
+            data-i18n="stepContact"
+          >
+            2. Datos de contacto
+          </h2>
+          <div class="mt-5 grid gap-5 sm:grid-cols-2">
+            <div>
+              <label
+                for="name"
+                class="mb-1.5 block font-semibold"
+                data-i18n="nameLabel"
+                >Nombre completo *</label
+              ><input
+                id="name"
+                name="name"
+                autocomplete="name"
+                required
+                minlength="2"
+                maxlength="100"
+                class="w-full rounded-lg border border-slate-300 px-3.5 py-3"
+                aria-describedby="name-error"
+              />
+              <p id="name-error" class="mt-1 text-sm text-red-800" hidden></p>
+            </div>
+            <div>
+              <label
+                for="email"
+                class="mb-1.5 block font-semibold"
+                data-i18n="emailLabel"
+                >Email *</label
+              ><input
+                id="email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                required
+                maxlength="254"
+                class="w-full rounded-lg border border-slate-300 px-3.5 py-3"
+                aria-describedby="email-error"
+              />
+              <p id="email-error" class="mt-1 text-sm text-red-800" hidden></p>
+            </div>
+            <div data-route="b2b-support b2b-sales" hidden>
+              <label
+                for="company"
+                class="mb-1.5 block font-semibold"
+                data-i18n="companyLabel"
+                >Empresa *</label
+              ><input
+                id="company"
+                name="company"
+                required
+                maxlength="120"
+                autocomplete="organization"
+                class="w-full rounded-lg border border-slate-300 px-3.5 py-3"
+                aria-describedby="company-error"
+              />
+              <p
+                id="company-error"
+                class="mt-1 text-sm text-red-800"
+                hidden
+              ></p>
+            </div>
+            <div data-route="b2b-sales" hidden>
+              <label
+                for="country"
+                class="mb-1.5 block font-semibold"
+                data-i18n="countryLabel"
+                >País de operación *</label
+              ><select
+                id="country"
+                name="country"
+                required
+                class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-3"
+                aria-describedby="country-error"
+              >
+                <option value="" data-i18n="selectPlaceholder">
+                  Selecciona una opción
+                </option>
+                <option value="us">Estados Unidos</option>
+                <option value="es">España</option>
+                <option value="other" data-i18n="other">Otro</option>
+              </select>
+              <p
+                id="country-error"
+                class="mt-1 text-sm text-red-800"
+                hidden
+              ></p>
+            </div>
+          </div>
+        </section>
+        <section data-step="3" aria-labelledby="step3-heading" hidden>
+          <h2
+            id="step3-heading"
+            class="text-xl font-bold"
+            data-i18n="stepDetails"
+          >
+            3. Detalles de la consulta
+          </h2>
+          <div class="mt-5 space-y-5">
+            <div>
+              <label
+                for="reason"
+                class="mb-1.5 block font-semibold"
+                data-i18n="reasonLabel"
+                >Motivo *</label
+              ><select
+                id="reason"
+                name="reason"
+                required
+                class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-3"
+                aria-describedby="reason-error"
+              >
+                <option value="" data-i18n="selectPlaceholder">
+                  Selecciona una opción
+                </option>
+                <option value="shipment" data-i18n="reasonShipment">
+                  Consulta sobre un envío
+                </option>
+                <option value="delivery" data-i18n="reasonDelivery">
+                  Entrega o incidencia
+                </option>
+                <option value="other" data-i18n="reasonOther">
+                  Otra consulta
+                </option>
+              </select>
+              <p id="reason-error" class="mt-1 text-sm text-red-800" hidden></p>
+            </div>
+            <div id="tracking-group" hidden>
+              <label
+                for="tracking"
+                class="mb-1.5 block font-semibold"
+                data-i18n="trackingLabel"
+                >Número de seguimiento *</label
+              ><input
+                id="tracking"
+                name="tracking"
+                maxlength="100"
+                class="w-full rounded-lg border border-slate-300 px-3.5 py-3"
+                aria-describedby="tracking-help tracking-error"
+              />
+              <p
+                id="tracking-help"
+                class="mt-1 text-sm text-slate-600"
+                data-i18n="trackingHelp"
+              >
+                No se comprobará el número en esta demostración.
+              </p>
+              <p
+                id="tracking-error"
+                class="mt-1 text-sm text-red-800"
+                hidden
+              ></p>
+            </div>
+            <div>
+              <label
+                for="message"
+                class="mb-1.5 block font-semibold"
+                data-i18n="messageLabel"
+                >Describe cómo podemos ayudarte *</label
+              ><textarea
+                id="message"
+                name="message"
+                required
+                minlength="10"
+                maxlength="1500"
+                rows="5"
+                class="w-full rounded-lg border border-slate-300 px-3.5 py-3"
+                aria-describedby="message-help message-error"
+              ></textarea>
+              <p
+                id="message-help"
+                class="mt-1 text-sm text-slate-600"
+                data-i18n="messageHelp"
+              >
+                No incluyas contraseñas ni información financiera.
+              </p>
+              <p
+                id="message-error"
+                class="mt-1 text-sm text-red-800"
+                hidden
+              ></p>
+            </div>
+          </div>
+        </section>
+        <section data-step="4" aria-labelledby="step4-heading" hidden>
+          <h2
+            id="step4-heading"
+            class="text-xl font-bold"
+            data-i18n="stepReview"
+          >
+            4. Revisa tu información
+          </h2>
+          <p class="mt-3 text-slate-600" data-i18n="reviewIntro">
+            Al continuar, solo validaremos los datos en esta página. Nada se
+            enviará.
+          </p>
+          <dl
+            id="review-list"
+            class="mt-5 divide-y divide-slate-200 rounded-xl border border-slate-200 px-4"
+          ></dl>
+        </section>
+        <section data-step="success" hidden>
+          <div
+            class="rounded-xl border border-emerald-300 bg-emerald-50 p-5 text-emerald-950"
+            role="status"
+          >
+            <h2
+              class="text-xl font-bold"
+              data-i18n="successTitle"
+              tabindex="-1"
+            >
+              Validación completada
+            </h2>
+            <p class="mt-2 leading-7" data-i18n="successMessage">
+              Formulario validado en esta demostración. No se ha enviado ni
+              registrado tu solicitud.
+            </p>
+          </div>
+        </section>
+        <div
+          class="mt-8 flex flex-col-reverse justify-between gap-3 border-t border-slate-200 pt-5 sm:flex-row sm:items-center"
+        >
+          <button
+            id="reset-button"
+            type="button"
+            class="rounded-lg px-4 py-3 text-sm font-semibold text-slate-600 underline underline-offset-4 hover:text-ink"
+            data-i18n="clear"
+          >
+            Limpiar formulario
+          </button>
+          <div class="flex justify-end gap-3">
+            <button
+              id="back-button"
+              type="button"
+              class="rounded-full border border-slate-300 px-5 py-3 font-semibold hover:bg-slate-50"
+              data-i18n="back"
+              hidden
+            >
+              Anterior</button
+            ><button
+              id="next-button"
+              type="button"
+              class="rounded-full bg-brand px-6 py-3 font-semibold text-white hover:bg-brand-dark"
+              data-i18n="next"
+            >
+              Continuar</button
+            ><button
+              id="finish-button"
+              type="submit"
+              class="rounded-full bg-brand px-6 py-3 font-semibold text-white hover:bg-brand-dark"
+              data-i18n="validate"
+              hidden
+            >
+              Validar formulario</button
+            ><button
+              id="restart-button"
+              type="button"
+              class="rounded-full bg-brand px-6 py-3 font-semibold text-white hover:bg-brand-dark"
+              data-i18n="newRequest"
+              hidden
+            >
+              Preparar otra consulta
+            </button>
+          </div>
+        </div>
+      </form>
+    </main>
+    <footer class="py-6 text-center text-xs text-slate-500">
+      <p>© <span id="year"></span> TrackFlow</p>
+    </footer>
+  </body>
+</html>
