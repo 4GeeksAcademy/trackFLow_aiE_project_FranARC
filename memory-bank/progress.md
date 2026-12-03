@@ -21,6 +21,9 @@
 - [x] Documentación explícita de la estructura de carpetas de producto (`uis/`, `services/`, etc.) en `memory-bank/`, `AGENTS.md` y `.agents/rules/`.
 - [x] Sincronización y alineación de ramas: `main` local actualizada con `origin/main`, merge en `feature/agent-memory-bank`, y `develop` actualizada con todo el trabajo.
 - [x] Mejora SEO del sitio web: `robots.txt`, `sitemap.xml`, Open Graph, Twitter Cards, hreflang, meta robots, y eliminación de `http-equiv=refresh`.
+- [x] Optimización de imágenes: conversión PNG → WebP (~94% de reducción: 266 KB → 16.5 KB), dimensiones explícitas (width/height) para eliminar CLS.
+- [x] Corrección de contraste WCAG AA: `text-slate-500` → `text-slate-600` (ratio 4.46:1 → ~5.6:1).
+- [x] Añadido favicon (32×32), apple-touch-icon (180×180) y etiquetas `rel="canonical"` en todas las páginas.
 - [ ] Revisar visualmente los logos y validar la propuesta de identidad y copy de la web.
 - [ ] Completar pruebas de usabilidad y accesibilidad en navegadores/dispositivos.
 - [ ] Definir política de privacidad y requisitos de datos antes de conectar un backend real.
