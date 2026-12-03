@@ -24,6 +24,7 @@
 - [x] Optimización de imágenes: conversión PNG → WebP (~94% de reducción: 266 KB → 16.5 KB), dimensiones explícitas (width/height) para eliminar CLS.
 - [x] Corrección de contraste WCAG AA: `text-slate-500` → `text-slate-600` (ratio 4.46:1 → ~5.6:1).
 - [x] Añadido favicon (32×32), apple-touch-icon (180×180) y etiquetas `rel="canonical"` en todas las páginas.
+- [x] Documentación completa de decisiones técnicas y hallazgos SEO en `memory-bank/` (techContext.md sección 5-7, projectBrief.md sección 6).
 - [ ] Revisar visualmente los logos y validar la propuesta de identidad y copy de la web.
 - [ ] Completar pruebas de usabilidad y accesibilidad en navegadores/dispositivos.
 - [ ] Definir política de privacidad y requisitos de datos antes de conectar un backend real.
