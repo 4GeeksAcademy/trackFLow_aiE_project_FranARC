@@ -24,13 +24,13 @@ De acuerdo con la definición estratégica del proyecto (`company_choice.md`), e
 
 El código de producto se organiza siguiendo una arquitectura de monorepo con rutas bien definidas:
 
-| Ruta              | Propósito                                                                                           | Estado                        |
-| ----------------- | --------------------------------------------------------------------------------------------------- | ----------------------------- |
-| `uis/website/`    | Sitio web público (landing, formulario de consulta de envíos, solicitud de servicio)                | ✅ Implementado parcialmente  |
-| `uis/backoffice/` | Panel de administración interno (gestión de tickets, transportistas, configuración)                 | ⏳ Pendiente                  |
-| `services/`       | Backend (APIs REST/GraphQL, integración con transportistas, motor de consultas, sistema de tickets) | ⏳ Pendiente                  |
-| `agents/`         | Agentes de IA con skills reutilizables                                                              | ⏳ En desarrollo              |
-| `skills/`         | Habilidades específicas (tickets-escalation, etc.)                                                  | ✅ Skill inicial implementada |
+| Ruta              | Propósito                                                                                                    | Estado                                            |
+| ----------------- | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------- |
+| `uis/website/`    | Sitio web público (landing, formulario de consulta de envíos, solicitud de servicio, política de privacidad) | ✅ Implementado (3 páginas: index, form, privacy) |
+| `uis/backoffice/` | Panel de administración interno (gestión de tickets, transportistas, configuración)                          | ⏳ Pendiente                                      |
+| `services/`       | Backend (APIs REST/GraphQL, integración con transportistas, motor de consultas, sistema de tickets)          | ✅ API de contacto implementada (`services/api/`) |
+| `agents/`         | Agentes de IA con skills reutilizables                                                                       | ⏳ En desarrollo                                  |
+| `skills/`         | Habilidades específicas (tickets-escalation, etc.)                                                           | ✅ Skill inicial implementada                     |
 
 > **Nota:** Todo el código nuevo de producto debe ubicarse estrictamente dentro de estas rutas. No se permite crear carpetas de producto en la raíz del repositorio.
 

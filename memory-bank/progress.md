@@ -32,6 +32,25 @@
 - [x] Acento `sun` (#f4b942) usado visualmente: badge DEMO amarillo, icono decorativo en eyebrow de hero.
 - [x] **SEO form.html corregido**: `noindex, follow` → `index, follow`. Ahora **100/100** también en SEO.
 - [x] Contraste corregido en badge DEMO sobre fondo oscuro (3.21:1 → OK con fondo `sun` + texto `ink`).
-- [ ] Completar pruebas de usabilidad y accesibilidad en navegadores/dispositivos.
-- [ ] Definir política de privacidad y requisitos de datos antes de conectar un backend real.
+- [x] **Política de privacidad RGPD/CCPA**: Nueva página `privacy.html` bilingüe (ES/EN) con i18n, secciones de privacidad, enlaces de email y enlace de volver al inicio. Enlazada desde footer y navegación de todas las páginas.
+- [x] **Backend API para formulario de contacto**: Nuevo servicio Express en `services/api/` con:
+  - `POST /api/contact` — validación completa de campos (nombre, email, teléfono, ruta, razón, mensaje, tracking)
+  - `GET /api/health` — health check
+  - `GET /api/contact` — listado de submissions
+  - Almacenamiento en JSON con IDs de seguimiento únicos (formato TF-XXXXXXXXXXXX-XXXX)
+  - Logging estructurado con timestamps y niveles (INFO, WARN, ERROR)
+- [x] **Tests de usabilidad con Playwright (47 tests)**:
+  - 39 tests frontend (landing, formulario, privacidad, cross-page, responsive)
+  - 4 tests Backend API (POST válido, POST inválido, GET health, GET list)
+  - 4 tests cross-page (sitemap.xml, robots.txt, skip link, mobile viewport)
+  - Cobertura: i18n, validación de formulario, progreso, navegación, accesibilidad, SEO
+  - Fixes aplicados: progress bar (toHaveAttribute), restart flow (tracking field), privacidad h1 (scoped locator), mobile nav (main en vez de nav)
+  - Servidor: Python http.server (reemplaza npx serve por estabilidad)
+  - **100% pasando (47/47)** ✅
+
+## Próximos pasos pendientes
+
+- [ ] Completar pruebas de usabilidad y accesibilidad en navegadores/dispositivos reales (móvil, tablet, desktop).
 - [ ] Implementar integración segura para recepción/escalado y estados reales de solicitudes, cuando se acuerde el alcance.
+- [ ] Desarrollar panel backoffice (`uis/backoffice/`) para gestión de tickets y transportistas.
+- [ ] Integración real con transportistas (UPS, FedEx, MRW, SEUR, DHL).
