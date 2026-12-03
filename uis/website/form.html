@@ -17,7 +17,9 @@
       property="og:description"
       content="Prepara una consulta de envío, solicita soporte como marca o contacta con TrackFlow."
     />
-    <meta property="og:image" content="./assets/logoPral.png" />
+    <meta property="og:image" content="./assets/logoPral.webp" />
+    <meta property="og:image:width" content="282" />
+    <meta property="og:image:height" content="88" />
     <meta property="og:locale" content="es_ES" />
     <meta property="og:locale:alternate" content="en_US" />
     <!-- Twitter Card -->
@@ -27,7 +29,7 @@
       name="twitter:description"
       content="Prepara una consulta de envío, solicita soporte como marca o contacta con TrackFlow."
     />
-    <meta name="twitter:image" content="./assets/logoPral.png" />
+    <meta name="twitter:image" content="./assets/logoPral.webp" />
     <!-- hreflang para SEO multilingüe -->
     <link
       rel="alternate"
@@ -45,9 +47,21 @@
       href="https://trackflow.example.com/form"
     />
     <title>Solicitar ayuda — TrackFlow</title>
+    <link rel="canonical" href="https://trackflow.example.com/form" />
     <link rel="stylesheet" href="./dist/styles.css" />
     <script defer src="./site.js"></script>
     <script defer src="./validation.js"></script>
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./assets/favicon.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="./assets/apple-touch-icon.png"
+    />
   </head>
   <body class="min-h-screen bg-sand text-ink antialiased">
     <a
@@ -62,8 +76,10 @@
       >
         <a href="./index.html" aria-label="TrackFlow — inicio"
           ><img
-            src="./assets/logoPral.png"
+            src="./assets/logoPral.webp"
             alt="TrackFlow"
+            width="282"
+            height="88"
             class="h-10 w-auto max-w-40 object-contain"
         /></a>
         <div class="flex items-center gap-4">
@@ -501,7 +517,7 @@
         </div>
       </form>
     </main>
-    <footer class="py-6 text-center text-xs text-slate-500">
+    <footer class="py-6 text-center text-xs text-slate-600">
       <p>© <span id="year"></span> TrackFlow</p>
     </footer>
   </body>
