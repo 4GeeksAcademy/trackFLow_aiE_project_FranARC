@@ -38,3 +38,40 @@ El código de producto se organiza siguiendo una arquitectura de monorepo con ru
 
 - Dotar al repositorio de memoria persistente (`memory-bank/`), reglas de comportamiento (`AGENTS.md` / `.agents/rules/`) y habilidades reutilizables (`skills/`).
 - Construir integraciones limpias, documentadas y escalables bajo arquitectura Full Stack + IA.
+
+## 6. Estado del Sitio Web Público (uis/website/)
+
+### 6.1 Páginas Implementadas
+
+| Página                 | Archivo            | Propósito                                              | Estado SEO                      |
+| ---------------------- | ------------------ | ------------------------------------------------------ | ------------------------------- |
+| Landing principal      | `index.html`       | Página de inicio bilingüe con información de TrackFlow | ✅ Optimizado                   |
+| Formulario de consulta | `form.html`        | Formulario para consultas de envío y soporte B2B       | ✅ Optimizado                   |
+| Redirección            | `application.html` | Puente B2B que redirige a `form.html` vía JS           | ⚠️ Simple, sin contenido propio |
+
+### 6.2 Auditoría SEO Externa (Profesores)
+
+Se recibió un análisis técnico detallado de profesores con **Lighthouse Scores: Performance 78, SEO 66**.
+Problemas identificados y estado de resolución:
+
+| #   | Problema                                                          | Impacto    | Estado                                                               |
+| --- | ----------------------------------------------------------------- | ---------- | -------------------------------------------------------------------- |
+| 1   | Indexación bloqueada por header `x-robots-tag: noindex, nofollow` | 🔴 Crítico | ⏳ Requiere configuración en servidor (no se resuelve solo con HTML) |
+| 2   | Imágenes sobredimensionadas (116 KB el logo)                      | 🔴 Alto    | ✅ Resuelto: WebP + resize 282×88 (16.5 KB total)                    |
+| 3   | Sin caché (Cache TTL: 0 ms)                                       | 🔴 Alto    | ⏳ Requiere configuración en servidor (cabeceras HTTP)               |
+| 4   | CSS sin minificar (render blocking)                               | 🟡 Medio   | ✅ Minificado vía Tailwind (`npm run build`)                         |
+| 5   | Contraste insuficiente (4.46:1)                                   | 🟡 Medio   | ✅ Resuelto: text-slate-600 (5.6:1)                                  |
+| 6   | Imágenes sin dimensiones explícitas (CLS)                         | 🟡 Medio   | ✅ Resuelto: width/height añadidos                                   |
+| 7   | Sin favicon                                                       | 🟢 Bajo    | ✅ Resuelto: favicon + apple-touch-icon                              |
+
+### 6.3 Decisiones de UX/SEO Implementadas
+
+- **Estrategia multilingüe:** Páginas en español (`lang="es"`) con alternativas en inglés vía hreflang. Sin detección automática de idioma por ahora (se haría cuando haya backend).
+- **Meta robots:** `index.html` → `index, follow`; `form.html` y `application.html` → `noindex, follow` (son páginas de formulario, no de contenido).
+- **Open Graph y Twitter Cards:** Configurados con imagen en WebP y dimensiones explícitas para previews en redes sociales.
+- **Datos estructurados (JSON-LD):** Schema.org `Organization` en la landing page.
+
+### 6.4 Pendientes Técnicos (fuera del alcance HTML/CSS/JS)
+
+- Configurar cabeceras HTTP en el servidor para: `x-robots-tag: index, follow` en páginas públicas, y cabeceras de caché (Cache-Control).
+- Decidir plataforma de hosting/despliegue para aplicar estas configuraciones.
