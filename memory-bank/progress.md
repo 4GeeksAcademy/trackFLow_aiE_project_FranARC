@@ -3,7 +3,7 @@
 ## Lo que funciona / Hitos completados
 
 - [x] Configuración inicial del monorepo y sincronización con GitHub (`trackFLow_aiE_project_FranARC`).
-- [x] Definición estratégica de la empresa y selección del alcance en `company_choice.md` (Experiencia del Cliente y Última Milla).
+- [x] Definición estratégica de la empresa y selección del alcance en `company-choice.md` (Experiencia del Cliente y Última Milla).
 - [x] Creación de la rama de trabajo `feature/agent-memory-bank` en el Codespace (`bug-free train`).
 - [x] Creación del Banco de Memoria (`memory-bank/`) con `projectBrief.md` y `techContext.md`.
 

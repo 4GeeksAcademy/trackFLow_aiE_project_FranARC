@@ -7,7 +7,7 @@ El mandato de **TrackFlow Tech** es unificar sistemas fragmentados y automatizar
 
 ## 2. Foco Estratégico del Proyecto (Alcance Prioritario)
 
-De acuerdo con la definición estratégica del proyecto (`company_choice.md`), el desarrollo se centra en la intersección de dos áreas críticas:
+De acuerdo con la definición estratégica del proyecto (`company-choice.md`), el desarrollo se centra en la intersección de dos áreas críticas:
 
 1. **Experiencia del Cliente:** Resolución automática de consultas repetitivas sobre estado de pedidos y devoluciones, evitando la consulta manual en documentos estáticos.
 2. **Última Milla y Gestión de Transportistas:** Unificación de consultas de seguimiento entre múltiples transportistas (UPS, FedEx, MRW, SEUR, DHL y locales).
