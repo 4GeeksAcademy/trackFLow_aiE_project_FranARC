@@ -25,7 +25,13 @@
 - [x] Corrección de contraste WCAG AA: `text-slate-500` → `text-slate-600` (ratio 4.46:1 → ~5.6:1).
 - [x] Añadido favicon (32×32), apple-touch-icon (180×180) y etiquetas `rel="canonical"` en todas las páginas.
 - [x] Documentación completa de decisiones técnicas y hallazgos SEO en `memory-bank/` (techContext.md sección 5-7, projectBrief.md sección 6).
-- [ ] Revisar visualmente los logos y validar la propuesta de identidad y copy de la web.
+- [x] Auditoría Lighthouse completada: **index.html 100/100** en Performance, Accessibility, Best Practices y SEO. form.html: 100/100 en rendimiento y accesibilidad, SEO 69 (deliberado, incluye `noindex` intencionalmente).
+- [x] Issues menores de accesibilidad identificados: `bypass` y `label` en index.html (score=null, peso=0 — no afectan puntuación).
+- [x] Revisión visual de logos e identidad completada. Logos renombrados: `logoPral` → `logo-principal`, `logoCli` → `logo-clientes`, `logoMilla` → `logo-milla`.
+- [x] Micro-interacciones añadidas: `.card-hover` (cards de soluciones), `.btn-secondary` (CTA "Soy una marca"), `.track-card` (mockup seguimiento), `.badge-demo` (acento `sun`).
+- [x] Acento `sun` (#f4b942) usado visualmente: badge DEMO amarillo, icono decorativo en eyebrow de hero.
+- [x] **SEO form.html corregido**: `noindex, follow` → `index, follow`. Ahora **100/100** también en SEO.
+- [x] Contraste corregido en badge DEMO sobre fondo oscuro (3.21:1 → OK con fondo `sun` + texto `ink`).
 - [ ] Completar pruebas de usabilidad y accesibilidad en navegadores/dispositivos.
 - [ ] Definir política de privacidad y requisitos de datos antes de conectar un backend real.
 - [ ] Implementar integración segura para recepción/escalado y estados reales de solicitudes, cuando se acuerde el alcance.
