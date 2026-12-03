@@ -40,9 +40,15 @@ El código de producto se organiza en las siguientes rutas dentro del monorepo:
 └── memory-bank/                  # Memoria persistente del agente
 ```
 
-- **`uis/website/`** → Ya implementado parcialmente. Contiene la landing page pública bilingüe (inglés/español), el formulario de consulta de envíos y el formulario de solicitud de servicio. Tecnología: HTML, CSS (Tailwind), JavaScript vanilla.
+- **`uis/website/`** → Implementado (3 páginas: `index.html`, `form.html`, `privacy.html`). Sitio web público bilingüe (inglés/español) con landing, formulario de consulta de envíos y política de privacidad RGPD/CCPA. Tecnología: HTML, CSS (Tailwind), JavaScript vanilla.
+  - Tests de usabilidad con Playwright en `uis/website/tests/` (47 tests: 39 frontend + 4 API + 4 cross-page, 100% pasando).
+  - Servidor de tests: Python `http.server` (más estable que `npx serve`).
 - **`uis/backoffice/`** → Pendiente de implementar. Albergará el panel de administración para gestión de tickets, monitorización de transportistas y configuración del sistema. Se definirá su stack cuando se inicie su desarrollo.
-- **`services/`** → Pendiente de implementar. Contendrá las APIs REST/GraphQL, la lógica de integración con transportistas, el motor de procesamiento de consultas y el sistema unificado de tickets.
+- **`services/`** → Parcialmente implementado. API de contacto Express en `services/api/` con endpoints:
+  - `POST /api/contact` — validación de campos y almacenamiento JSON
+  - `GET /api/health` — health check
+  - `GET /api/contact` — listado de submissions
+  - Pendiente: integración real con transportistas, motor de consultas, sistema de tickets.
 
 ## 4. Restricciones Técnicas y de Seguridad
 
