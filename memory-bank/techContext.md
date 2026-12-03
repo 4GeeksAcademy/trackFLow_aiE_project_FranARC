@@ -81,6 +81,39 @@ El código de producto se organiza en las siguientes rutas dentro del monorepo:
 - **Decisión:** Añadir atributos `width="282" height="88"` a todas las etiquetas `<img>`.
 - **Motivo:** Eliminar Cumulative Layout Shift (CLS), métrica Core Web Vital que afecta al SEO.
 
+### 5.6 Resultados Auditoría Lighthouse (Post-SEO)
+
+- **Herramienta:** Lighthouse CLI v13.7.0 + Puppeteer + Chrome (headless).
+- **Fecha:** Auditado en GitHub Codespaces (Ubuntu 24.04, Node v22.23.4).
+- **Resultados index.html (página principal):**
+  - **Performance: 100** — FCP/LCP ~904ms, TBT 82ms, CLS 0.000. Sin oportunidades de mejora.
+  - **Accessibility: 100** — Color contrast OK, image alt OK, link names OK, ARIA OK. Skip-link funcional presente.
+  - **Best Practices: 100** — Sin incidencias.
+  - **SEO: 100** — Crawleable, meta description, title, hreflang, canonical, robots.txt válido, enlaces descriptivos.
+- **Resultados form.html (formulario):**
+  - **Performance: 100**, **Accessibility: 100**, **Best Practices: 100**.
+  - **SEO: 100** — Se corrigió `<meta name="robots" content="index,follow">` para que el formulario público sea indexable (es una página de contacto funcional, no contenido sensible). Lighthouse pasó de 69 → 100.
+- **Auditorías con score=null (no aplican, peso 0 en accesibilidad):** `bypass` (skip link) y `label` (no hay campos de formulario en index.html). No afectan la puntuación general.
+- **Contraste:** Badge DEMO sobre fondo oscuro se corrigió usando `bg-sun` (#f4b942) + texto `ink` (#152d3e) para superar ratio 4.5:1.
+
+### 5.7 Micro-interacciones Visuales
+
+- **Decisión:** Añadir clases CSS personalizadas en `src/input.css` para mejorar la experiencia visual:
+  - `.card-hover`: translateY(-3px) + sombra + borde brand en hover — aplicado a las 3 cards de soluciones.
+  - `.btn-secondary`: borde `sun` (#f4b942) + fondo crema en hover — aplicado al CTA "Soy una marca".
+  - `.track-card`: scale(1.01) en hover — aplicado al mockup de seguimiento.
+  - `.badge-demo`: fondo `sun` + texto `ink` — acento visual en el badge DEMO.
+  - Acento decorativo `✦` en el eyebrow de la hero con fondo `sun`.
+- **Motivo:** Dotar de personalidad visual a la interfaz, aprovechar el color `sun` que solo se usaba en focus outline, y mejorar la percepción de calidad sin comprometer rendimiento.
+
+### 5.8 Renombrado de Assets
+
+- **Decisión:** Renombrar archivos de logo de nombres crípticos a descriptivos:
+  - `logoPral.webp` → `logo-principal.webp` (logo corporativo principal)
+  - `logoCli.webp` → `logo-clientes.webp` (variante para tarjeta de clientes)
+  - `logoMilla.webp` → `logo-milla.webp` (variante para tarjeta de última milla)
+- **Motivo:** Mejorar legibilidad del código para nuevos desarrolladores. Los nombres originales no comunicaban su propósito.
+
 ## 6. Flujo de Trabajo con Ramas (Git Workflow)
 
 - **Rama activa de desarrollo:** `feature/agent-memory-bank` — toda la implementación se realiza aquí.
