@@ -59,7 +59,7 @@ test.describe("Landing page (index.html)", () => {
 
   test("hero CTA for recipients links to form with route=b2c", async ({ page }) => {
     const helpLink = page.locator('[data-i18n="heroPrimary"]');
-    await expect(helpLink).toHaveAttribute("href", /application\.html\?route=b2c/);
+    await expect(helpLink).toHaveAttribute("href", /form\.html\?route=b2c/);
   });
 
   test("hero CTA for brands scrolls to brands section", async ({ page }) => {
