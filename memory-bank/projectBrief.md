@@ -43,11 +43,11 @@ El código de producto se organiza siguiendo una arquitectura de monorepo con ru
 
 ### 6.1 Páginas Implementadas
 
-| Página                 | Archivo            | Propósito                                              | Estado SEO                      |
-| ---------------------- | ------------------ | ------------------------------------------------------ | ------------------------------- |
-| Landing principal      | `index.html`       | Página de inicio bilingüe con información de TrackFlow | ✅ Optimizado                   |
-| Formulario de consulta | `form.html`        | Formulario para consultas de envío y soporte B2B       | ✅ Optimizado                   |
-| Redirección            | `application.html` | Puente B2B que redirige a `form.html` vía JS           | ⚠️ Simple, sin contenido propio |
+| Página                 | Archivo            | Propósito                                                                                                 | Estado SEO                 |
+| ---------------------- | ------------------ | --------------------------------------------------------------------------------------------------------- | -------------------------- |
+| Landing principal      | `index.html`       | Página de inicio bilingüe con información de TrackFlow                                                    | ✅ Optimizado              |
+| Formulario de consulta | `form.html`        | Formulario para consultas de envío y soporte B2B                                                          | ✅ Optimizado              |
+| Redirección (compat.)  | `application.html` | Redirect JS a `form.html`. Todos los enlaces desde `index.html` ahora apuntan directamente a `form.html`. | ✅ Mantenido como fallback |
 
 ### 6.2 Auditoría SEO Externa (Profesores)
 
