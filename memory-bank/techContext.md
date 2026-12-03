@@ -50,3 +50,51 @@ El código de producto se organiza en las siguientes rutas dentro del monorepo:
 - **Aislamiento de Contexto:** Los agentes deben consultar siempre el `memory-bank/` antes de ejecutar tareas complejas para evitar alucinaciones o pérdida de directrices de negocio.
 - **Commits Atómicos:** Cada hito funcional debe validarse localmente antes de registrar cambios semánticos en Git.
 - **Respeto a la Estructura de Producto:** Todo nuevo código de producto debe ubicarse estrictamente dentro de las rutas definidas en la sección 3 (`uis/`, `services/`, etc.). Ningún agente debe crear carpetas de producto en la raíz del repositorio.
+
+## 5. Decisiones Técnicas de la Sesión (SEO y Frontend)
+
+### 5.1 Estrategia de Redirección (SEO)
+
+- **Decisión:** Usar `window.location.replace()` en JavaScript en vez de `<meta http-equiv="refresh">`.
+- **Motivo:** Google penaliza el `http-equiv="refresh"` como redirección engañosa. `replace()` mantiene el historial limpio y no activa warnings de SEO.
+- **Aplicado en:** `uis/website/application.html` (página puente hacia `form.html`).
+
+### 5.2 Optimización de Imágenes
+
+- **Formato elegido:** WebP con calidad 80, en lugar de PNG.
+- **Tamaño retina:** Las imágenes se redimensionan a 282×88 (el doble de las dimensiones mostradas 141×44 / 140×auto) para soporte de pantallas de alta densidad (Retina/HiDPI).
+- **Herramienta:** `sharp-cli` (v6.1.0) — se instaló como devDependency en `uis/website/package.json`.
+- **Reducción obtenida:** ~94% (266 KB → 16.5 KB total entre los 3 logos).
+- **Favicon:** Generado desde el logo principal a 32×32 PNG. Apple touch icon a 180×180 PNG.
+
+### 5.3 Contraste y Accesibilidad (WCAG AA)
+
+- **Decisión:** Cambiar `text-slate-500` (#64748b) → `text-slate-600` (#475569) en todos los textos de footer y notas secundarias.
+- **Ratio resultante:** ~5.6:1 (supera el mínimo WCAG AA de 4.5:1).
+
+### 5.4 Etiquetas Canónicas
+
+- **Decisión:** Añadir `<link rel="canonical">` con URL absoluta en todas las páginas (`index.html`, `form.html`, `application.html`) para evitar contenido duplicado ante múltiples rutas de acceso.
+
+### 5.5 Imágenes con Dimensiones Explícitas
+
+- **Decisión:** Añadir atributos `width="282" height="88"` a todas las etiquetas `<img>`.
+- **Motivo:** Eliminar Cumulative Layout Shift (CLS), métrica Core Web Vital que afecta al SEO.
+
+## 6. Flujo de Trabajo con Ramas (Git Workflow)
+
+- **Rama activa de desarrollo:** `feature/agent-memory-bank` — toda la implementación se realiza aquí.
+- **Propagación:** Tras cada hito funcional, se mergea a `main` (despliegue) y a `develop` (integración).
+- **Ramas congeladas:** `actualiza-company` y `actualiza-company-choice` — solo contienen la elección inicial de TrackFlow, no se tocan.
+- **Commits atómicos:** Cada cambio significativo se commitea por separado con mensaje semántico (feat/fix/docs/chore) y se sube inmediatamente a GitHub para respaldo.
+
+## 7. Herramientas del Frontend (uis/website/)
+
+| Herramienta            | Versión | Propósito                                                                |
+| ---------------------- | ------- | ------------------------------------------------------------------------ |
+| Tailwind CSS           | 4.x     | Framework CSS utility-first, compilado desde `src/input.css`             |
+| Sharp CLI              | 6.1.0   | Optimización y conversión de imágenes a WebP                             |
+| JavaScript vanilla     | —       | Validación de formularios (`validation.js`) e interactividad (`site.js`) |
+| PostCSS (via Tailwind) | —       | Procesamiento de CSS con `@tailwindcss/cli`                              |
+
+> **Nota:** El CSS se genera desde Tailwind con `npm run build`, que produce `dist/styles.css` minificado. No se edita `dist/` directamente.
