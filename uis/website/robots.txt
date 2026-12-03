@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /assets/
+
+# El sitemap se actualizará cuando el sitio esté publicado con un dominio real
+# Sitemap: https://ejemplo.com/sitemap.xml
