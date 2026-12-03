@@ -2,6 +2,13 @@
   const form = document.getElementById("request-form");
   if (!form) return;
 
+  // ── API configuration ──────────────────────────────────────
+  // Set API_BASE to empty string to keep demo mode (client-side only).
+  // Set API_BASE to the backend URL (e.g. "http://localhost:3001") to enable
+  // real submission. Can be overridden via ?api=... query parameter.
+  const API_BASE = new URLSearchParams(window.location.search).get("api") || "";
+  const IS_DEMO = !API_BASE;
+
   const stepSections = [...form.querySelectorAll("[data-step]")];
   const progressLabel = document.getElementById("progress-label");
   const progressPercent = document.getElementById("progress-percent");
@@ -205,9 +212,64 @@
 
   function finish() {
     if (!validateSection(form.querySelector('[data-step="4"]'))) return;
+
+    if (!IS_DEMO) {
+      // ── Backend submission ─────────────────────────────────
+      const payload = collectPayload();
+      finishButton.disabled = true;
+      finishButton.textContent = t("sending") || "Enviando…";
+
+      fetch(`${API_BASE}/api/contact`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      })
+        .then((res) => res.json())
+        .then((result) => {
+          if (result.success) {
+            showSuccess(result.message || t("successMessage"));
+          } else {
+            finishButton.disabled = false;
+            finishButton.textContent = t("validate");
+            const serverErrors = (result.errors || []).map((msg) => ({
+              field: { name: "server", id: "server-error" },
+              message: msg,
+            }));
+            showErrors(serverErrors.length ? serverErrors : [{ field: { name: "server", id: "server-error" }, message: t("errorServer") }]);
+          }
+        })
+        .catch(() => {
+          finishButton.disabled = false;
+          finishButton.textContent = t("validate");
+          showErrors([{ field: { name: "server", id: "server-error" }, message: t("errorNetwork") }]);
+        });
+      return;
+    }
+
+    // ── Demo mode (client-side only) ─────────────────────────
+    showSuccess(t("successMessage"));
+  }
+
+  function collectPayload() {
+    return {
+      route: activeRoute,
+      name: document.getElementById("name").value.trim(),
+      email: document.getElementById("email").value.trim(),
+      company: activeRoute.startsWith("b2b") ? document.getElementById("company").value.trim() : undefined,
+      country: activeRoute === "b2b-sales" ? document.getElementById("country").value : undefined,
+      reason: reason.value,
+      tracking: !trackingGroup.hidden ? trackingInput.value.trim() : undefined,
+      message: document.getElementById("message").value.trim(),
+    };
+  }
+
+  function showSuccess(message) {
     complete = true;
     form.querySelectorAll('[data-step]:not([data-step="success"])').forEach((section) => { section.hidden = true; });
-    form.querySelector('[data-step="success"]').hidden = false;
+    const successSection = form.querySelector('[data-step="success"]');
+    successSection.hidden = false;
+    const successMsg = successSection.querySelector("[data-i18n=successMessage]");
+    if (successMsg) successMsg.textContent = message;
     progressLabel.textContent = t("successTitle");
     progressPercent.textContent = "100%";
     progressBar.style.width = "100%";
@@ -215,6 +277,7 @@
     nextButton.hidden = true;
     finishButton.hidden = true;
     restartButton.hidden = false;
+    resetButton.hidden = true;
     status.textContent = t("statusSuccess");
     document.querySelector('[data-step="success"] h2').focus();
   }

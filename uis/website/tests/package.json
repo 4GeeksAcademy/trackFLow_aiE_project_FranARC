@@ -1,0 +1,15 @@
+{
+  "name": "trackflow-usability-tests",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Usability and accessiblity tests for the TrackFlow public website",
+  "scripts": {
+    "test": "npx playwright test",
+    "test:headed": "npx playwright test --headed",
+    "test:report": "npx playwright show-report",
+    "install": "npx playwright install chromium"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.51.2"
+  }
+}
