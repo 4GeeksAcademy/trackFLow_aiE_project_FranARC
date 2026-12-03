@@ -23,7 +23,32 @@ Antes de proponer arquitectura, escribir código o modificar cualquier archivo, 
 
 ---
 
-## 3. Flujo Obligatorio de Commit (Mínimo 4 Pasos)
+## 3. Estructura Obligatoria del Código de Producto
+
+Todo el código de producto (interfaces de usuario, servicios backend, lógica de negocio) **DEBE** ubicarse estrictamente dentro de las siguientes rutas del monorepo. No se permite crear carpetas de producto en la raíz del repositorio.
+
+```
+./
+├── uis/website/          # Sitio web público (landing, formulario de consulta de envíos)
+├── uis/backoffice/       # Panel de administración interno (gestión de tickets, transportistas)
+├── services/             # Backend (APIs REST/GraphQL, integraciones, motor de consultas)
+├── agents/               # Agentes de IA
+├── skills/               # Habilidades reutilizables para los agentes
+├── shared/               # Código compartido (tipos, utilidades)
+├── packages/             # Paquetes distribuibles
+└── data/                 # Datos de prueba y configuraciones
+```
+
+- **`uis/website/`** → Frontend público (ya en desarrollo: landing bilingüe + formularios).
+- **`uis/backoffice/`** → Frontend interno (pendiente de implementar).
+- **`services/`** → APIs y lógica de backend (pendiente de implementar).
+- **`agents/`** y **`skills/`** → Capa de agentes de IA.
+
+> **Regla:** Cualquier nuevo archivo de interfaz de usuario, API, endpoint o lógica de negocio debe crearse dentro de `uis/`, `services/`, `agents/` o `skills/` según corresponda. Los agentes no deben crear directorios de producto en la raíz.
+
+---
+
+## 4. Flujo Obligatorio de Commit (Mínimo 4 Pasos)
 
 Cada vez que se complete una tarea o unidad lógica de trabajo, el agente debe guiar o ejecutar exactamente este flujo de control de versiones:
 

@@ -11,9 +11,15 @@
 
 - [x] Creación del archivo `progress.md` en el banco de memoria.
 - [x] Redacción y configuración del archivo raíz `AGENTS.md` (reglas de comportamiento para los agentes de IA).
+- [x] Plan e implementación inicial del sitio público TrackFlow en `uis/website/` (landing y formulario bilingües, frontend de demostración).
 
 ## Próximos pasos pendientes
 
 - [x] Configuración de reglas avanzadas en `.agents/rules/`.
 - [x] Implementación de la primera _skill_ reutilizable del monorepo (`skills/`).
 - [x] Primer commit atómico y subida de la rama a GitHub (`git push`).
+- [x] Documentación explícita de la estructura de carpetas de producto (`uis/`, `services/`, etc.) en `memory-bank/`, `AGENTS.md` y `.agents/rules/`.
+- [ ] Revisar visualmente los logos y validar la propuesta de identidad y copy de la web.
+- [ ] Completar pruebas de usabilidad y accesibilidad en navegadores/dispositivos.
+- [ ] Definir política de privacidad y requisitos de datos antes de conectar un backend real.
+- [ ] Implementar integración segura para recepción/escalado y estados reales de solicitudes, cuando se acuerde el alcance.

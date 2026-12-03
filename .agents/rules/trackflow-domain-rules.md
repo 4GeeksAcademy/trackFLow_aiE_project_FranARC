@@ -1,5 +1,21 @@
 # Reglas de Dominio: Experiencia del Cliente y Última Milla (TrackFlow)
 
+## 0. Estructura del Código de Producto
+
+El código de producto dentro del alcance de TrackFlow se organiza así:
+
+| Ruta                         | Propósito                                                                                              |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `uis/website/`               | Landing pública, formulario de consulta de envíos y formulario de solicitud de servicio                |
+| `uis/backoffice/`            | Panel de administración para gestión de tickets y monitorización de transportistas                     |
+| `services/`                  | APIs backend, integración con transportistas, motor de procesamiento de consultas y sistema de tickets |
+| `agents/`                    | Agentes de IA con skills para resolución autónoma de consultas                                         |
+| `skills/tickets-escalation/` | Skill de escalado a ticket cuando el agente no puede resolver                                          |
+
+> **Importante:** Cualquier nuevo endpoint, interfaz o lógica de negocio debe ubicarse dentro de estas rutas. No crear carpetas de producto en la raíz del repositorio.
+
+---
+
 ## 1. Integración con Transportistas
 
 - Los transportistas soportados oficialmente son: **UPS, FedEx, DHL** (EE. UU.) y **MRW, SEUR, DHL** (España), más dos transportistas locales configurables.
